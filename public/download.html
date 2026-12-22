@@ -100,7 +100,7 @@
           <div class="install-steps">
             <div>
               <h2 class="sub-heading">Real-time flood alerts</h2>
-              <p class="body-copy" style="margin-top: 0.5rem;">
+              <p class="body-copy install-step-copy">
                 Check surface depth from installed village nodes and receive push alerts as soon as water crosses 80 cm
                 or 180 cm.
               </p>
@@ -108,7 +108,7 @@
 
             <div>
               <h2 class="sub-heading">Direct APK installation</h2>
-              <p class="body-copy" style="margin-top: 0.5rem;">
+              <p class="body-copy install-step-copy">
                 Open the downloaded APK file on Android and allow installs from your browser when prompted. Previous
                 builds and release notes stay archived on GitHub.
               </p>
@@ -122,7 +122,7 @@
             <div class="phone-app-id">
               <img src="floodi_logo.png" alt="" width="36" height="36" />
               <div>
-                <div class="sub-heading" style="color: var(--ink-light);">Floodi Android</div>
+                <div class="sub-heading phone-brand-title">Floodi Android</div>
                 <div class="meta-label">RT 03 RW 10, Bojongsoang</div>
               </div>
             </div>
@@ -233,10 +233,15 @@
           );
 
           if (!releaseWithApk) {
-            downloadLabel.textContent = "APK not published yet";
+            downloadLink.href = "https://github.com/Sendiko-Software-Studio/floodi-android/releases/";
+            downloadLink.target = "_blank";
+            downloadLink.rel = "noopener noreferrer";
+            downloadLink.removeAttribute("aria-disabled");
+            downloadLink.removeAttribute("tabindex");
+            downloadLabel.textContent = "Open GitHub releases";
             downloadStatus.textContent = releases.length
-              ? "No APK is attached to a published release yet."
-              : "No releases have been published yet.";
+              ? "No APK is attached to a published release yet. Browse releases on GitHub."
+              : "No releases have been published yet. Browse releases on GitHub.";
             releaseVersion.textContent = "Pending";
             releaseFile.textContent = "None attached";
             releaseSize.textContent = "Not available";
@@ -256,9 +261,14 @@
           releaseSize.textContent = formatFileSize(apk.size);
           releaseDate.textContent = formatDate(releaseWithApk.published_at);
         } catch {
-          downloadLabel.textContent = "Download unavailable";
+          downloadLink.href = "https://github.com/Sendiko-Software-Studio/floodi-android/releases/";
+          downloadLink.target = "_blank";
+          downloadLink.rel = "noopener noreferrer";
+          downloadLink.removeAttribute("aria-disabled");
+          downloadLink.removeAttribute("tabindex");
+          downloadLabel.textContent = "Open GitHub releases";
           downloadStatus.textContent =
-            "Could not reach GitHub API. Open the GitHub releases link to view available builds.";
+            "Could not reach GitHub API. Use the button above to download directly from GitHub releases.";
           releaseVersion.textContent = "Offline";
           releaseFile.textContent = "Check GitHub";
           releaseSize.textContent = "Unavailable";
