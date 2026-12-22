@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#06142e" />
   <meta name="description"
-    content="Floodi monitors river and drainage depth in centimeters, triggers roadside buzzers and Android alerts, and starts drainage pumps automatically." />
-  <title>Floodi | Water-Level Monitoring and Automatic Pump Control</title>
+    content="Floodi is an Android flood monitoring and early warning app built with Kotlin, Jetpack Compose, Clean Architecture + MVI, Firebase Realtime Database, and Firebase Cloud Messaging." />
+  <title>Floodi — Android Flood Monitoring & Early Warning Case Study</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,19 +26,20 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#simulator">Station simulator</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#field-deployment">Field site</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-highlight" href="download.html">Android app</a>
+        <a href="#simulator">Telemetry demo</a>
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#screens">Screens</a>
+        <a href="https://sendiko.dev" target="_blank" rel="noopener noreferrer">sendiko.dev</a>
+        <a class="nav-highlight" href="download.html">Download APK</a>
       </nav>
 
-      <a class="nav-mobile-link" href="download.html">Android app</a>
+      <a class="nav-mobile-link" href="download.html">Download APK</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- FULL-BLEED LIVING HYDROLOGICAL CANVAS HERO -->
+    <!-- 1. HERO SECTION — APP SHOWCASE & DEVICE MOCKUP -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true">
         <canvas class="hero-canvas" id="hero-hydro-canvas"></canvas>
@@ -46,39 +47,118 @@
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="container hero-content">
-        <h1 class="hero-title" id="hero-title">
-          Early flood warning and automatic drainage.
-        </h1>
+        <div class="hero-grid">
+          <div class="hero-copy-col">
+            <h1 class="hero-title" id="hero-title">
+              Floodi
+            </h1>
 
-        <div class="hero-lead-row">
-          <p class="hero-subcopy">
-            Floodi measures river depth in centimeters, alerts Android phones and roadside buzzers, and activates
-            drainage pumps before streets flood.
-          </p>
+            <p class="hero-subcopy" style="margin-top: 1.25rem;">
+              Real-time Android flood monitoring and early warning app streaming river-depth telemetry, pushing
+              Caution and Danger alerts, and tracking automated drainage pumps.
+            </p>
 
-          <a class="btn-primary" href="download.html">
-            <span>Download Android app</span>
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="M10 3v10" />
-              <path d="M6 9l4 4 4-4" />
-              <path d="M4 16h12" />
-            </svg>
-          </a>
+            <div class="stack-badges" aria-label="Technology stack">
+              <span class="stack-badge">Kotlin</span>
+              <span class="stack-badge">Jetpack Compose</span>
+              <span class="stack-badge">Clean Architecture + MVI</span>
+              <span class="stack-badge">Firebase Realtime DB</span>
+              <span class="stack-badge">Firebase Cloud Messaging</span>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn-primary" href="download.html">
+                <span>Download APK</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 3v10" />
+                  <path d="M6 9l4 4 4-4" />
+                  <path d="M4 16h12" />
+                </svg>
+              </a>
+
+              <a class="btn-secondary" href="https://github.com/Sendiko-Software-Studio/floodi-android" target="_blank"
+                rel="noopener noreferrer">
+                <span>View GitHub</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 14L14 6" />
+                  <path d="M7 6h7v7" />
+                </svg>
+              </a>
+            </div>
+
+            <a class="hero-back-link" href="https://sendiko.dev" target="_blank" rel="noopener noreferrer">
+              <span>← Back to portfolio on sendiko.dev</span>
+            </a>
+          </div>
+
+          <div class="hero-device-col">
+            <div class="hero-phone-frame" role="img"
+              aria-label="Floodi Android app mockup showing live 40 cm safe water depth reading, standby pump status, and Firebase push alert channel">
+              <div class="hero-phone-screen">
+                <div class="phone-notch" aria-hidden="true"></div>
+
+                <div class="hero-phone-top">
+                  <div class="hero-phone-brand">
+                    <img src="floodi_logo.png" alt="" width="28" height="28" />
+                    <div>
+                      <div class="hero-phone-brand-title">Floodi</div>
+                      <div class="hero-phone-brand-sub">RT 03 RW 10, Bojongsoang</div>
+                    </div>
+                  </div>
+                  <span class="phone-status-pill is-safe">Aman</span>
+                </div>
+
+                <div class="hero-phone-metric">
+                  <span class="meta-label" style="font-size: 0.75rem;">Live water depth</span>
+                  <div class="hero-phone-metric-val">
+                    <span>40</span>
+                    <span class="hero-phone-metric-unit">cm</span>
+                  </div>
+                </div>
+
+                <div class="screen-bar" aria-hidden="true">
+                  <span class="is-safe" style="width: 16%;"></span>
+                </div>
+
+                <ul class="hero-phone-rows">
+                  <li>
+                    <span class="k">Realtime sync</span>
+                    <span class="v">Firebase RTDB</span>
+                  </li>
+                  <li>
+                    <span class="k">Drainage pump</span>
+                    <span class="v">Standby</span>
+                  </li>
+                  <li>
+                    <span class="k">Roadside buzzer</span>
+                    <span class="v">Standby</span>
+                  </li>
+                </ul>
+
+                <div class="phone-push-preview">
+                  <span class="phone-push-title">FCM Alert Channel Ready</span>
+                  <span class="phone-push-body">Push alerts trigger automatically at 80 cm (Waspada) and 180 cm
+                    (Bahaya).</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE HYDROLOGICAL STATION SIMULATOR -->
+    <!-- INTERACTIVE TELEMETRY DEMO (KEPT PER USER CHOICE) -->
     <section class="section-band simulator-band" id="simulator" aria-labelledby="sim-heading">
       <div class="container">
         <div class="sim-header">
           <h2 class="section-heading" id="sim-heading">
-            Test how a station responds to rising water
+            Interactive telemetry demo
           </h2>
           <p class="section-intro">
-            Move the depth control to see how the RT 03 RW 10 Bojongsoang drainage node coordinates warnings and pump
-            output as floodwater climbs.
+            Adjust the simulated water depth to see how the Floodi Android app updates status states, triggers FCM push
+            notifications, and mirrors roadside buzzer and pump output.
           </p>
         </div>
 
@@ -149,7 +229,7 @@
                   <span class="telemetry-val" id="sim-pump-text">Off</span>
                 </li>
                 <li class="telemetry-row">
-                  <span class="telemetry-key">Android push notification</span>
+                  <span class="telemetry-key">Android push notification (FCM)</span>
                   <span class="telemetry-val" id="sim-alert-text">None</span>
                 </li>
                 <li class="telemetry-row">
@@ -184,8 +264,8 @@
               </div>
 
               <p class="sim-note" id="sim-status-note">
-                Water depth stays below 80 cm. The sensor keeps reporting to the central server while the buzzer and
-                drainage pump remain off.
+                Water depth stays below 80 cm. The sensor keeps reporting to Firebase Realtime Database while the buzzer
+                and drainage pump remain off.
               </p>
             </div>
           </div>
@@ -193,15 +273,15 @@
       </div>
     </section>
 
-    <!-- HOW IT WORKS — ASYMMETRIC ARCHITECTURAL CROSS-SECTION + HAIRLINE STAGES -->
-    <section class="section-band band-light" id="how-it-works" aria-labelledby="how-heading">
+    <!-- 2. CORE FEATURES (APP-FOCUSED) -->
+    <section class="section-band band-light" id="features" aria-labelledby="features-heading">
       <div class="container">
         <div class="process-grid">
           <div class="process-media-col">
             <figure class="editorial-figure">
               <div class="visual-plate">
                 <svg viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img"
-                  aria-label="Cross-section diagram of a Floodi drainage station showing the roadside sensor mast, warning buzzer, Android signal link, water depth markers, and automatic drainage pump">
+                  aria-label="Cross-section diagram of the Floodi drainage station feeding live sensor depth readings to the Android app, roadside buzzer, and drainage pump">
                   <defs>
                     <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stop-color="#07193a" />
@@ -216,25 +296,19 @@
                     </pattern>
                   </defs>
 
-                  <!-- Background & subtle engineering grid -->
                   <rect width="640" height="480" fill="url(#skyBg)" />
                   <rect width="640" height="480" fill="url(#draftGrid)" />
 
-                  <!-- Left concrete street embankment -->
                   <path d="M 0 180 L 185 180 L 210 410 L 0 410 Z" fill="#162d52" stroke="rgba(214,230,250,0.22)"
                     stroke-width="1.5" />
-                  <!-- Right outflow bank -->
                   <path d="M 455 210 L 640 210 L 640 410 L 430 410 Z" fill="#162d52" stroke="rgba(214,230,250,0.22)"
                     stroke-width="1.5" />
-                  <!-- Channel concrete bed -->
                   <rect x="0" y="410" width="640" height="70" fill="#0c1c38" />
                   <line x1="0" y1="410" x2="640" y2="410" stroke="rgba(214,230,250,0.25)" stroke-width="1.5" />
 
-                  <!-- Standing water in channel -->
                   <path d="M 197 294 Q 255 286 315 294 T 443 294 L 430 410 L 210 410 Z" fill="url(#waterFill)" />
                   <path d="M 197 294 Q 255 286 315 294 T 443 294" fill="none" stroke="#4da3ff" stroke-width="2.5" />
 
-                  <!-- Elevation datum lines inside channel -->
                   <line x1="192" y1="228" x2="452" y2="228" stroke="#f87171" stroke-width="1.25"
                     stroke-dasharray="5 5" />
                   <text x="322" y="220" text-anchor="middle" fill="#f87171" font-family="Plus Jakarta Sans, sans-serif"
@@ -245,31 +319,25 @@
                   <text x="322" y="336" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif"
                     font-size="14" font-weight="600">80 cm Caution</text>
 
-                  <!-- Sensor mast & cantilever arm -->
                   <rect x="132" y="72" width="12" height="108" rx="2" fill="#d7e4f5" />
                   <rect x="144" y="102" width="126" height="8" rx="2" fill="#d7e4f5" />
-                  <!-- Sensor head -->
                   <rect x="256" y="106" width="24" height="22" rx="4" fill="#0a5ce6" stroke="#f5f8fc"
                     stroke-width="1.5" />
-                  <!-- Ultrasonic measurement cone -->
                   <path d="M 268 128 L 246 286 M 268 128 L 290 286" stroke="#4da3ff" stroke-width="1.2"
                     stroke-dasharray="4 4" opacity="0.7" />
                   <circle cx="268" cy="292" r="5" fill="#4da3ff" />
 
-                  <!-- Roadside warning buzzer mounted on mast -->
                   <path d="M 122 82 L 100 72 L 100 102 L 122 92 Z" fill="#fbbf24" />
                   <path d="M 88 76 Q 78 87 88 98" fill="none" stroke="#fbbf24" stroke-width="2"
                     stroke-linecap="round" />
                   <path d="M 76 68 Q 62 87 76 106" fill="none" stroke="#fbbf24" stroke-width="1.75"
                     stroke-linecap="round" opacity="0.65" />
 
-                  <!-- Telemetry arcs to cloud & Android -->
                   <path d="M 152 62 Q 176 42 200 62" fill="none" stroke="#4da3ff" stroke-width="2"
                     stroke-linecap="round" />
                   <path d="M 142 50 Q 176 24 210 50" fill="none" stroke="#4da3ff" stroke-width="1.75"
                     stroke-linecap="round" opacity="0.65" />
 
-                  <!-- Automatic pump unit + outflow culvert -->
                   <rect x="378" y="366" width="44" height="44" rx="5" fill="#0a5ce6" stroke="#f5f8fc"
                     stroke-width="1.5" />
                   <circle cx="400" cy="388" r="10" fill="none" stroke="#f5f8fc" stroke-width="2" />
@@ -277,11 +345,9 @@
                     stroke-linecap="round" stroke-linejoin="round" opacity="0.32" />
                   <path d="M 422 382 L 502 382 L 502 254 L 592 254" fill="none" stroke="#4da3ff" stroke-width="2.5"
                     stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round" />
-                  <!-- Outflow directional arrowhead -->
                   <path d="M 584 245 L 598 254 L 584 263" fill="none" stroke="#4da3ff" stroke-width="2.5"
                     stroke-linecap="round" stroke-linejoin="round" />
 
-                  <!-- Clean architectural callouts -->
                   <text x="268" y="88" text-anchor="middle" fill="#f5f8fc" font-family="Plus Jakarta Sans, sans-serif"
                     font-size="14" font-weight="600">Water-level sensor</text>
                   <text x="58" y="128" text-anchor="start" fill="#f5f8fc" font-family="Plus Jakarta Sans, sans-serif"
@@ -293,63 +359,63 @@
                 </svg>
               </div>
               <figcaption>
-                Roadside sensor mast, warning buzzer, and automated drainage pump integrated on one channel node.
+                Hardware telemetry source connected to the Floodi Android app: water-level sensor, buzzer, and pump.
               </figcaption>
             </figure>
           </div>
 
           <div>
-            <h2 class="section-heading" id="how-heading">
-              From rising runoff to active pumping
+            <h2 class="section-heading" id="features-heading">
+              Core app features
             </h2>
             <p class="section-intro">
-              Each Floodi station pairs a fixed depth sensor with local audio alerts, Android notifications, and an
-              automated drainage pump so response begins before roads go underwater.
+              Built around four focused user flows so residents can check channel depth in seconds and act before
+              rising water reaches street level.
             </p>
 
             <ol class="process-list">
               <li class="process-item">
-                <h3 class="sub-heading">Continuous depth readings in centimeters</h3>
+                <h3 class="sub-heading">Live centimeter depth stream</h3>
                 <p class="body-copy">
-                  A fixed sensor mounted above the drainage channel tracks water height continuously and sends live
-                  readings to the central server, removing manual flood-marker checks during heavy rain.
+                  Subscribes directly to the latest river-depth readings in centimeters from Firebase Realtime Database,
+                  updating the Compose dashboard as soon as the sensor reports a change.
                 </p>
               </li>
 
               <li class="process-item">
-                <h3 class="sub-heading">Phone notifications and roadside sirens</h3>
+                <h3 class="sub-heading">Instant Caution &amp; Danger push alerts</h3>
                 <p class="body-copy">
-                  Crossing the Caution level sends push notifications to residents on the Floodi Android app. Reaching
-                  the Danger mark sounds the on-site buzzer so nearby households hear alerts even without mobile signal.
+                  Delivers timely Firebase Cloud Messaging (FCM) notifications when water crosses 80 cm (Waspada) or
+                  180 cm (Bahaya), even when the app is backgrounded.
                 </p>
               </li>
 
               <li class="process-item">
-                <h3 class="sub-heading">Automatic pump activation during storms</h3>
+                <h3 class="sub-heading">Automatic drainage pump visibility</h3>
                 <p class="body-copy">
-                  Rather than stopping at passive warnings, the server switches on a connected drainage pump to move
-                  standing water into the outflow channel and cut how long streets stay submerged.
+                  Displays whether the connected drainage pump is on standby, actively draining, or running at full
+                  output so users know mitigation is already underway.
                 </p>
               </li>
 
               <li class="process-item">
-                <h3 class="sub-heading">Handover and upkeep by village operators</h3>
+                <h3 class="sub-heading">Three-tier status &amp; buzzer parity</h3>
                 <p class="body-copy">
-                  Hardware runs on local village power and ships with plain maintenance guides and hands-on training so
-                  RT and RW operators can inspect sensors and pumps independently.
+                  Maps raw depth values into clear Safe, Caution, and Danger states aligned with the physical roadside
+                  buzzer mounted at the monitoring station.
                 </p>
               </li>
             </ol>
           </div>
         </div>
 
-        <!-- Clean 3-stage threshold summary -->
+        <!-- Threshold matrix -->
         <div class="threshold-matrix" aria-label="Floodi alert thresholds">
           <div class="threshold-band">
             <div class="threshold-rule is-safe" aria-hidden="true"></div>
             <div class="threshold-range is-safe">Below 80 cm · Normal / Aman</div>
             <p class="body-copy">
-              Routine centimeter logging to the central server while buzzer and drainage pump stay on standby.
+              Quiet background monitoring while sensor readings sync to Firebase Realtime Database.
             </p>
           </div>
 
@@ -357,7 +423,7 @@
             <div class="threshold-rule is-caution" aria-hidden="true"></div>
             <div class="threshold-range is-caution">80 to 180 cm · Caution / Waspada</div>
             <p class="body-copy">
-              Android users receive Caution notifications and the drainage pump begins lowering standing water.
+              FCM Caution push alert dispatched to Android devices and drainage pump begins clearing runoff.
             </p>
           </div>
 
@@ -365,269 +431,347 @@
             <div class="threshold-rule is-danger" aria-hidden="true"></div>
             <div class="threshold-range is-danger">Above 180 cm · Danger / Bahaya</div>
             <p class="body-copy">
-              Roadside buzzer sounds immediately, high-priority Android alerts go out, and the pump runs at full output.
+              High-priority FCM warning sent to phones, roadside buzzer sounds, and pump runs at full output.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FIELD DEPLOYMENT STORY — DESA BOJONGSOANG, KABUPATEN BANDUNG -->
-    <section class="section-band band-light field-band" id="field-deployment" aria-labelledby="field-heading">
+    <!-- 3. ARCHITECTURE & ENGINEERING HIGHLIGHTS -->
+    <section class="section-band band-light field-band" id="architecture" aria-labelledby="architecture-heading">
       <div class="container">
         <div class="field-header">
-          <h2 class="section-heading" id="field-heading">
-            Built with Desa Bojongsoang along the Citarum basin
+          <h2 class="section-heading" id="architecture-heading">
+            Architecture &amp; engineering highlights
           </h2>
           <p class="body-copy">
-            Desa Bojongsoang sits on low ground inside the Bandung Basin beside the Citarum River. When heavy rain backs
-            up local drainage, water floods residential streets quickly. On September 11, 2024, standing water reached 30
-            to 100 cm and affected 696 households along Jalan Raya Cijagra.
+            Floodi separates UI rendering, state transitions, domain rules, and Firebase data access using Clean
+            Architecture + MVI in Kotlin and Jetpack Compose—keeping telemetry updates predictable and testable.
           </p>
+        </div>
+
+        <div class="challenge-solution-grid">
+          <div class="cs-block">
+            <span class="cs-label">Challenge</span>
+            <h3 class="sub-heading">Delivering real-time sensor readings fast enough for early warning</h3>
+            <p class="body-copy">
+              Field water levels rise quickly during heavy rain. The app needed to receive the latest water-level
+              sensor readings in real time so residents always get flood warnings early rather than after streets begin
+              to submerge.
+            </p>
+          </div>
+
+          <div class="cs-block">
+            <span class="cs-label">Solution</span>
+            <h3 class="sub-heading">Firebase Realtime Database + Cloud Messaging pipeline</h3>
+            <p class="body-copy">
+              Connected the Android data layer to Firebase Realtime Database to continuously fetch the latest available
+              depth reading, and paired it with Firebase Cloud Messaging (FCM) to push instant Caution and Danger alerts
+              the moment thresholds are crossed.
+            </p>
+          </div>
         </div>
 
         <figure class="field-photo">
           <div class="basin-map-plate">
             <svg viewBox="0 0 1120 560" xmlns="http://www.w3.org/2000/svg" role="img"
-              aria-label="Topographic hydrological map of Desa Bojongsoang in the Bandung Basin showing the Citarum River, Jalan Raya Cijagra, and the RT 03 RW 10 Floodi pilot station">
+              aria-label="Floodi Android Clean Architecture and MVI data flow diagram from water-level sensor through Firebase Realtime Database and Cloud Messaging into Data, Domain, and Jetpack Compose Presentation layers">
               <defs>
-                <radialGradient id="basinGlow" cx="56%" cy="54%" r="48%">
-                  <stop offset="0%" stop-color="#103678" stop-opacity="0.7" />
+                <radialGradient id="archGlow" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#103678" stop-opacity="0.65" />
                   <stop offset="100%" stop-color="#06142e" stop-opacity="0" />
                 </radialGradient>
-                <linearGradient id="riverStroke" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#2c82ff" />
-                  <stop offset="55%" stop-color="#0a5ce6" />
-                  <stop offset="100%" stop-color="#4da3ff" />
-                </linearGradient>
+                <pattern id="archGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(214,230,250,0.06)" stroke-width="1" />
+                </pattern>
+                <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                  orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#4da3ff" />
+                </marker>
+                <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                  orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+                </marker>
               </defs>
 
               <rect width="1120" height="560" fill="#06142e" />
-              <rect width="1120" height="560" fill="url(#basinGlow)" />
+              <rect width="1120" height="560" fill="url(#archGlow)" />
+              <rect width="1120" height="560" fill="url(#archGrid)" />
 
-              <!-- Coordinate graticule -->
-              <g stroke="rgba(214,230,250,0.07)" stroke-width="1">
-                <line x1="160" y1="0" x2="160" y2="560" />
-                <line x1="360" y1="0" x2="360" y2="560" />
-                <line x1="560" y1="0" x2="560" y2="560" />
-                <line x1="760" y1="0" x2="760" y2="560" />
-                <line x1="960" y1="0" x2="960" y2="560" />
-                <line x1="0" y1="140" x2="1120" y2="140" />
-                <line x1="0" y1="280" x2="1120" y2="280" />
-                <line x1="0" y1="420" x2="1120" y2="420" />
-              </g>
+              <!-- Header label -->
+              <text x="52" y="54" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif" font-size="14"
+                font-weight="600" letter-spacing="1.2">CLEAN ARCHITECTURE + MVI DATA FLOW</text>
 
-              <!-- Topographic elevation contours of the Bandung Basin (~700 m) -->
-              <g fill="none" stroke="rgba(168,188,214,0.16)" stroke-width="1.2">
-                <path d="M -40 130 C 180 95, 340 185, 580 150 C 810 118, 960 175, 1160 110" />
-                <path d="M -40 215 C 210 175, 370 250, 610 212 C 830 176, 985 235, 1160 190" />
-                <path d="M -40 330 C 175 300, 390 385, 620 342 C 820 304, 975 375, 1160 330" />
-                <path d="M -40 455 C 205 420, 410 495, 650 458 C 855 424, 985 480, 1160 440" />
-              </g>
+              <!-- Node 1: Sensor -->
+              <rect x="52" y="130" width="190" height="120" rx="6" fill="#0b1d3d" stroke="rgba(214,230,250,0.28)"
+                stroke-width="1.5" />
+              <text x="147" y="176" text-anchor="middle" fill="#f5f8fc" font-family="Bricolage Grotesque, sans-serif"
+                font-size="18" font-weight="700">Field Sensor</text>
+              <text x="147" y="204" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="14">Water depth (cm)</text>
+              <text x="147" y="226" text-anchor="middle" fill="#7cc0ff" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="13">RT 03 RW 10 node</text>
 
-              <!-- Catchment flood zone highlight around RT 03 RW 10 -->
-              <ellipse cx="628" cy="298" rx="168" ry="86" fill="rgba(10,92,230,0.16)"
-                stroke="rgba(77,163,255,0.34)" stroke-width="1.2" stroke-dasharray="6 6" />
+              <!-- Arrow Sensor -> RTDB -->
+              <line x1="242" y1="190" x2="296" y2="190" stroke="#4da3ff" stroke-width="2"
+                marker-end="url(#arrowBlue)" />
 
-              <!-- Citarum River main channel -->
-              <path d="M -30 375 C 120 350, 235 415, 375 360 C 510 308, 600 265, 745 292 C 890 318, 995 245, 1150 268"
-                fill="none" stroke="rgba(77,163,255,0.2)" stroke-width="34" stroke-linecap="round" />
-              <path d="M -30 375 C 120 350, 235 415, 375 360 C 510 308, 600 265, 745 292 C 890 318, 995 245, 1150 268"
-                fill="none" stroke="url(#riverStroke)" stroke-width="10" stroke-linecap="round" />
+              <!-- Node 2: Firebase RTDB -->
+              <rect x="302" y="130" width="224" height="120" rx="6" fill="#112852" stroke="#4da3ff" stroke-width="1.5" />
+              <text x="414" y="174" text-anchor="middle" fill="#f5f8fc" font-family="Bricolage Grotesque, sans-serif"
+                font-size="18" font-weight="700">Firebase RTDB</text>
+              <text x="414" y="202" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="14">Realtime Database</text>
+              <text x="414" y="224" text-anchor="middle" fill="#7cc0ff" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="13">Latest sensor telemetry</text>
 
-              <!-- Jalan Raya Cijagra corridor -->
-              <path d="M 380 40 C 445 145, 515 215, 565 290 C 618 370, 645 455, 690 540" fill="none"
-                stroke="rgba(245,248,252,0.36)" stroke-width="2.5" stroke-dasharray="9 6" />
+              <!-- Node 2b: Firebase FCM (below RTDB) -->
+              <rect x="302" y="328" width="224" height="120" rx="6" fill="#112852" stroke="#fbbf24" stroke-width="1.5" />
+              <text x="414" y="372" text-anchor="middle" fill="#f5f8fc" font-family="Bricolage Grotesque, sans-serif"
+                font-size="18" font-weight="700">Firebase FCM</text>
+              <text x="414" y="400" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="14">Cloud Messaging</text>
+              <text x="414" y="422" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="13">Waspada &amp; Bahaya push</text>
 
-              <!-- Pilot site marker: RT 03 RW 10 -->
-              <circle cx="628" cy="288" r="24" fill="rgba(77,163,255,0.18)" stroke="#4da3ff" stroke-width="1.5" />
-              <circle cx="628" cy="288" r="8" fill="#ffffff" stroke="#0a5ce6" stroke-width="3.5" />
+              <!-- Vertical link RTDB -> FCM -->
+              <line x1="414" y1="250" x2="414" y2="320" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 4"
+                marker-end="url(#arrowAmber)" />
 
-              <!-- Callout leader line -->
-              <polyline points="644,274 686,232 880,232" fill="none" stroke="#f5f8fc" stroke-width="1.5" />
-              <text x="692" y="218" fill="#f5f8fc" font-family="Bricolage Grotesque, sans-serif" font-size="17"
-                font-weight="700">RT 03 RW 10 Pilot Node</text>
-              <text x="692" y="252" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif" font-size="14"
-                font-weight="500">Sensor, buzzer, and automated pump</text>
+              <!-- Arrow RTDB -> Android App Boundary -->
+              <line x1="526" y1="190" x2="588" y2="190" stroke="#4da3ff" stroke-width="2"
+                marker-end="url(#arrowBlue)" />
 
-              <!-- Geographic context labels -->
-              <text x="560" y="52" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
-                font-size="14" font-weight="600">Citeureup (North)</text>
-              <text x="86" y="274" text-anchor="start" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
-                font-size="14" font-weight="600">Dayeuhkolot (West)</text>
-              <text x="1036" y="214" text-anchor="end" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
-                font-size="14" font-weight="600">Lengkong (East)</text>
-              <text x="560" y="528" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
-                font-size="14" font-weight="600">Cikarees (South)</text>
+              <!-- Android App Boundary -->
+              <rect x="594" y="88" width="474" height="404" rx="8" fill="rgba(11,29,61,0.5)"
+                stroke="rgba(214,230,250,0.28)" stroke-width="1.5" stroke-dasharray="6 5" />
+              <text x="618" y="120" fill="#7cc0ff" font-family="Plus Jakarta Sans, sans-serif" font-size="13"
+                font-weight="700" letter-spacing="0.8">ANDROID CLIENT (KOTLIN + JETPACK COMPOSE)</text>
 
-              <text x="170" y="346" fill="#7cc0ff" font-family="Plus Jakarta Sans, sans-serif" font-size="14"
-                font-weight="700">Citarum River</text>
-              <text x="415" y="142" fill="#f5f8fc" font-family="Plus Jakarta Sans, sans-serif" font-size="14"
-                font-weight="500">Jalan Raya Cijagra</text>
+              <!-- Layer: Data -->
+              <rect x="622" y="142" width="196" height="104" rx="6" fill="#0b1d3d" stroke="rgba(214,230,250,0.24)"
+                stroke-width="1.5" />
+              <text x="720" y="182" text-anchor="middle" fill="#f5f8fc" font-family="Bricolage Grotesque, sans-serif"
+                font-size="17" font-weight="700">Data Layer</text>
+              <text x="720" y="208" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="13">Repositories &amp; mappers</text>
+              <text x="720" y="228" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="13">RTDB listeners</text>
 
-              <!-- Coordinates footer -->
-              <text x="36" y="526" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif" font-size="14"
-                font-weight="500">6.9890° S, 107.6310° E · Elevation 700 m</text>
+              <!-- Arrow Data -> Domain -->
+              <line x1="818" y1="194" x2="848" y2="194" stroke="#4da3ff" stroke-width="2"
+                marker-end="url(#arrowBlue)" />
+
+              <!-- Layer: Domain -->
+              <rect x="854" y="142" width="186" height="104" rx="6" fill="#0b1d3d" stroke="rgba(214,230,250,0.24)"
+                stroke-width="1.5" />
+              <text x="947" y="182" text-anchor="middle" fill="#f5f8fc" font-family="Bricolage Grotesque, sans-serif"
+                font-size="17" font-weight="700">Domain Layer</text>
+              <text x="947" y="208" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="13">Use cases &amp; models</text>
+              <text x="947" y="228" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="13">Threshold logic</text>
+
+              <!-- Arrow Domain -> Presentation -->
+              <line x1="947" y1="246" x2="947" y2="306" stroke="#4da3ff" stroke-width="2"
+                marker-end="url(#arrowBlue)" />
+
+              <!-- Layer: Presentation (MVI) -->
+              <rect x="622" y="314" width="418" height="148" rx="6" fill="#0a5ce6" fill-opacity="0.22" stroke="#4da3ff"
+                stroke-width="1.5" />
+              <text x="831" y="352" text-anchor="middle" fill="#f5f8fc" font-family="Bricolage Grotesque, sans-serif"
+                font-size="18" font-weight="700">Presentation Layer (MVI + Compose)</text>
+              <text x="831" y="382" text-anchor="middle" fill="#f5f8fc" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="14">Intent → ViewModel → Immutable State → Compose UI</text>
+              <text x="831" y="410" text-anchor="middle" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="13">Unidirectional data flow for predictable alert rendering</text>
+              <text x="831" y="434" text-anchor="middle" fill="#7cc0ff" font-family="Plus Jakarta Sans, sans-serif"
+                font-size="13">Android Notification Channels receive FCM payloads</text>
+
+              <!-- Arrow FCM -> Presentation/Notifications -->
+              <line x1="526" y1="388" x2="614" y2="388" stroke="#fbbf24" stroke-width="2"
+                marker-end="url(#arrowAmber)" />
+
+              <!-- Footer caption inside SVG -->
+              <text x="52" y="524" fill="#a8bcd6" font-family="Plus Jakarta Sans, sans-serif" font-size="13">
+                Repository: github.com/Sendiko-Software-Studio/floodi-android
+              </text>
             </svg>
           </div>
           <figcaption>
-            Desa Bojongsoang covers 395.5 hectares across 17 RW and 106 RT at 700 meters elevation in the Bandung Basin.
+            End-to-end telemetry and notification flow across Firebase Realtime Database, Cloud Messaging, and Floodi's
+            Clean Architecture + MVI Android layers.
           </figcaption>
         </figure>
 
         <div class="field-facts">
           <div class="fact-block">
-            <h3 class="sub-heading">Primary pilot site</h3>
+            <h3 class="sub-heading">Core stack</h3>
             <p class="body-copy">
-              RT 03 RW 10, Desa Bojongsoang, a low-lying residential block beside the Citarum catchment that takes the
-              heaviest seasonal runoff.
+              Kotlin, Jetpack Compose, Firebase Realtime Database for live telemetry streams, and Firebase Cloud
+              Messaging for push notifications.
             </p>
           </div>
 
           <div class="fact-block">
-            <h3 class="sub-heading">Community partners</h3>
+            <h3 class="sub-heading">Architecture pattern</h3>
             <p class="body-copy">
-              Developed by SAS Innovation with Telkom University through the community service program alongside village
-              officials and RT/RW operators.
+              Clean Architecture + MVI separating data, domain, and presentation layers with unidirectional state flow
+              and explicit UI intents.
             </p>
           </div>
 
           <div class="fact-block">
-            <h3 class="sub-heading">Two-phase rollout</h3>
+            <h3 class="sub-heading">Real-world pilot context</h3>
             <p class="body-copy">
-              Phase 1 installed the water-level sensor and warning buzzer. Phase 2 connects the automated drainage pump
-              to clear standing floodwater faster during peak rain.
+              Validated against the RT 03 RW 10 Desa Bojongsoang drainage node along the Citarum basin in Bandung,
+              Indonesia.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT & DEPLOYMENT INQUIRY -->
-    <section class="section-band band-tint" id="contact" aria-labelledby="contact-heading">
+    <!-- 4. APP SCREENS / PREVIEW -->
+    <section class="section-band band-tint" id="screens" aria-labelledby="screens-heading">
       <div class="container">
-        <div class="contact-grid">
-          <div>
-            <h2 class="section-heading" id="contact-heading">
-              Plan a station with SAS Innovation
-            </h2>
-            <p class="section-intro">
-              Reach out for sensor specifications, village pilot installations, or Android app deployment support.
-            </p>
+        <h2 class="section-heading" id="screens-heading">
+          App screens
+        </h2>
+        <p class="section-intro">
+          Structured preview frames representing the core Floodi Android states—ready to be swapped with final device
+          screenshots.
+        </p>
 
-            <div class="contact-channels">
-              <a class="channel-row" href="https://wa.me/6281358008183" target="_blank" rel="noopener noreferrer">
-                <span>
-                  <span class="meta-label">WhatsApp</span>
-                  <span class="channel-value">+62 813 5800 8183</span>
-                </span>
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 14L14 6" />
-                  <path d="M7 6h7v7" />
-                </svg>
-              </a>
-
-              <a class="channel-row" href="https://instagram.com/floodi_id" target="_blank" rel="noopener noreferrer">
-                <span>
-                  <span class="meta-label">Instagram</span>
-                  <span class="channel-value">@floodi_id</span>
-                </span>
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 14L14 6" />
-                  <path d="M7 6h7v7" />
-                </svg>
-              </a>
-
-              <a class="channel-row" href="https://github.com/Sendiko-Software-Studio/floodi-android/releases/"
-                target="_blank" rel="noopener noreferrer">
-                <span>
-                  <span class="meta-label">Android releases</span>
-                  <span class="channel-value">GitHub: floodi-android</span>
-                </span>
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 14L14 6" />
-                  <path d="M7 6h7v7" />
-                </svg>
-              </a>
+        <div class="screens-grid">
+          <article class="screen-card">
+            <div class="screen-frame" aria-label="Dashboard screen placeholder">
+              <div class="screen-inner">
+                <div class="screen-head">
+                  <span>Floodi</span>
+                  <span class="phone-status-pill is-safe">Aman</span>
+                </div>
+                <div class="screen-body">
+                  <div>
+                    <div style="font-size: 0.72rem; color: var(--ink-light-muted);">Water depth</div>
+                    <div class="screen-depth">40 <span style="font-size: 0.9rem; color: var(--ink-light-muted);">cm</span></div>
+                  </div>
+                  <div class="screen-bar"><span class="is-safe"></span></div>
+                  <ul class="screen-mini-rows">
+                    <li><span class="k">Pump</span><span class="v">Standby</span></li>
+                    <li><span class="k">Buzzer</span><span class="v">Standby</span></li>
+                    <li><span class="k">Sync</span><span class="v">Live</span></li>
+                  </ul>
+                </div>
+                <div class="screen-slot-note">Screenshot slot · 01</div>
+              </div>
             </div>
-          </div>
+            <div class="screen-caption">
+              <h3>Live Dashboard</h3>
+              <p>Real-time centimeter reading, status indicator, and pump/buzzer overview.</p>
+            </div>
+          </article>
 
-          <div class="inquiry-surface">
-            <h3 class="sub-heading">Deployment inquiry</h3>
-            <p class="body-copy" style="margin-top: 0.5rem;">
-              Share your location and drainage setup. Our team responds Monday to Friday, 08:00 to 18:00 WIB.
-            </p>
-
-            <form class="inquiry-form" id="inquiry-form">
-              <div class="form-row-two">
-                <div class="field-group">
-                  <label for="field-name">Full name</label>
-                  <input class="field-input" id="field-name" name="name" type="text" placeholder="Budi Santoso"
-                    required />
+          <article class="screen-card">
+            <div class="screen-frame" aria-label="Caution state screen placeholder">
+              <div class="screen-inner">
+                <div class="screen-head">
+                  <span>Floodi</span>
+                  <span class="phone-status-pill is-caution">Waspada</span>
                 </div>
-
-                <div class="field-group">
-                  <label for="field-email">Email</label>
-                  <input class="field-input" id="field-email" name="email" type="email" placeholder="budi@desa.go.id"
-                    required />
+                <div class="screen-body">
+                  <div class="phone-push-preview" style="border-color: rgba(251,191,36,0.4); background: rgba(180,83,9,0.2);">
+                    <span class="phone-push-title">Caution Alert · FCM</span>
+                    <span class="phone-push-body">Depth reached 120 cm at RT 03 RW 10.</span>
+                  </div>
+                  <div class="screen-depth">120 <span style="font-size: 0.9rem; color: var(--ink-light-muted);">cm</span></div>
+                  <div class="screen-bar"><span class="is-caution"></span></div>
+                  <ul class="screen-mini-rows">
+                    <li><span class="k">Pump</span><span class="v">Draining</span></li>
+                    <li><span class="k">Buzzer</span><span class="v">Armed</span></li>
+                  </ul>
                 </div>
+                <div class="screen-slot-note">Screenshot slot · 02</div>
               </div>
+            </div>
+            <div class="screen-caption">
+              <h3>Caution Alert State</h3>
+              <p>Triggered between 80 and 180 cm with FCM alert delivery and active pumping.</p>
+            </div>
+          </article>
 
-              <div class="field-group">
-                <label for="field-org">Village, agency, or organization</label>
-                <input class="field-input" id="field-org" name="organization" type="text"
-                  placeholder="Desa Bojongsoang, BPBD, or housing estate" required />
+          <article class="screen-card">
+            <div class="screen-frame" aria-label="Danger state screen placeholder">
+              <div class="screen-inner">
+                <div class="screen-head">
+                  <span>Floodi</span>
+                  <span class="phone-status-pill is-danger">Bahaya</span>
+                </div>
+                <div class="screen-body">
+                  <div class="phone-push-preview" style="border-color: rgba(248,113,113,0.45); background: rgba(198,40,40,0.22);">
+                    <span class="phone-push-title">High-Priority Warning</span>
+                    <span class="phone-push-body">Water exceeded 180 cm. Take precaution.</span>
+                  </div>
+                  <div class="screen-depth">210 <span style="font-size: 0.9rem; color: var(--ink-light-muted);">cm</span></div>
+                  <div class="screen-bar"><span class="is-danger"></span></div>
+                  <ul class="screen-mini-rows">
+                    <li><span class="k">Pump</span><span class="v">Full output</span></li>
+                    <li><span class="k">Buzzer</span><span class="v">Alarm on</span></li>
+                  </ul>
+                </div>
+                <div class="screen-slot-note">Screenshot slot · 03</div>
               </div>
+            </div>
+            <div class="screen-caption">
+              <h3>Danger Warning State</h3>
+              <p>High-contrast alert view above 180 cm mirroring the roadside alarm.</p>
+            </div>
+          </article>
 
-              <div class="field-group">
-                <label for="field-details">Location and flooding details</label>
-                <textarea class="field-input" id="field-details" name="details" rows="4"
-                  placeholder="Typical flood depth, nearby river or drainage channel, and whether a pump is already installed."
-                  required></textarea>
+          <article class="screen-card">
+            <div class="screen-frame" aria-label="Node thresholds screen placeholder">
+              <div class="screen-inner">
+                <div class="screen-head">
+                  <span>Station Info</span>
+                  <span>Node 01</span>
+                </div>
+                <div class="screen-body">
+                  <div style="font-size: 0.85rem; font-weight: 700;">RT 03 RW 10, Bojongsoang</div>
+                  <ul class="screen-mini-rows">
+                    <li><span class="k">Normal</span><span class="v">&lt; 80 cm</span></li>
+                    <li><span class="k">Caution</span><span class="v">80–180 cm</span></li>
+                    <li><span class="k">Danger</span><span class="v">&gt; 180 cm</span></li>
+                    <li><span class="k">Source</span><span class="v">Firebase RTDB</span></li>
+                    <li><span class="k">Alerts</span><span class="v">FCM Push</span></li>
+                  </ul>
+                </div>
+                <div class="screen-slot-note">Screenshot slot · 04</div>
               </div>
-
-              <div class="form-confirmation" id="form-success" role="status" aria-live="polite">
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="10" cy="10" r="8" />
-                  <path d="M6.5 10.5l2.5 2.5 4.5-5" />
-                </svg>
-                <span>Inquiry recorded. Our team will follow up via email.</span>
-              </div>
-
-              <div>
-                <button class="btn-primary" type="submit">
-                  <span>Send inquiry</span>
-                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 10h13" />
-                    <path d="M11 5l5 5-5 5" />
-                  </svg>
-                </button>
-              </div>
-            </form>
-          </div>
+            </div>
+            <div class="screen-caption">
+              <h3>Station Thresholds</h3>
+              <p>Reference scale and station metadata for quick field checks.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- 5. MINIMAL FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="floodi_logo.png" alt="" width="24" height="24" />
-        <span>Floodi by SAS Innovation</span>
+        <span>Designed &amp; engineered by Muhammad Rizky Sendiko</span>
       </div>
 
       <div class="footer-links">
-        <a href="download.html">Download Android app</a>
-        <a href="https://wa.me/6281358008183" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="https://instagram.com/floodi_id" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://github.com/Sendiko-Software-Studio/floodi-android/releases/" target="_blank"
-          rel="noopener noreferrer">GitHub releases</a>
+        <a href="https://sendiko.dev" target="_blank" rel="noopener noreferrer">sendiko.dev</a>
+        <a href="https://github.com/Sendiko-Software-Studio/floodi-android" target="_blank"
+          rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/rizky-sendiko" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
   </footer>
@@ -673,7 +817,6 @@
 
           ctx.clearRect(0, 0, width, height);
 
-          /* Atmospheric marine gradient base */
           const bg = ctx.createLinearGradient(0, 0, 0, height);
           bg.addColorStop(0, "#071a3e");
           bg.addColorStop(0.45, "#0a2a66");
@@ -682,7 +825,6 @@
           ctx.fillStyle = bg;
           ctx.fillRect(0, 0, width, height);
 
-          /* Subtle cobalt luminescence in upper-right watershed sky */
           const glow = ctx.createRadialGradient(
             width * (0.68 + (pointerX - 0.5) * 0.08),
             height * (0.22 + (pointerY - 0.5) * 0.06),
@@ -697,7 +839,6 @@
           ctx.fillStyle = glow;
           ctx.fillRect(0, 0, width, height);
 
-          /* Layered hydrological contour waves */
           const waveCount = 13;
           for (let i = 0; i < waveCount; i++) {
             const ratio = i / (waveCount - 1);
@@ -719,7 +860,6 @@
               else ctx.lineTo(x, y);
             }
 
-            /* Soft translucent water fill on deep planes */
             if (i % 3 === 0) {
               ctx.lineTo(width, height);
               ctx.lineTo(0, height);
@@ -736,7 +876,6 @@
             ctx.stroke();
           }
 
-          /* Crisp vertical depth datum ruler subtle accents on far right */
           const ruleX = width - Math.max(28, width * 0.045);
           ctx.strokeStyle = "rgba(214, 230, 250, 0.12)";
           ctx.lineWidth = 1;
@@ -787,7 +926,7 @@
         });
       }
 
-      /* 3. Interactive Hydrological Station Simulator */
+      /* 3. Interactive Telemetry Demo */
       const slider = document.getElementById("level-slider");
       const levelText = document.getElementById("sim-level-text");
       const stateText = document.getElementById("sim-state-text");
@@ -816,7 +955,7 @@
           alertText.textContent = "None";
           pumpFlow.classList.remove("is-active");
           statusNote.textContent =
-            "Water depth stays below 80 cm. The sensor keeps reporting to the central server while the buzzer and drainage pump remain off.";
+            "Water depth stays below 80 cm. The sensor keeps reporting to Firebase Realtime Database while the buzzer and drainage pump remain off.";
         } else if (cm <= 180) {
           state = "caution";
           stateText.textContent = "Caution / Waspada";
@@ -825,7 +964,7 @@
           alertText.textContent = "Caution push sent";
           pumpFlow.classList.add("is-active");
           statusNote.textContent =
-            "Water reached 80 to 180 cm. Android users receive a Caution notification and the drainage pump starts moving water to the outflow channel.";
+            "Water reached 80 to 180 cm. Firebase Cloud Messaging delivers a Caution notification to Android devices while the drainage pump clears rising water.";
         } else {
           state = "danger";
           stateText.textContent = "Danger / Bahaya";
@@ -834,7 +973,7 @@
           alertText.textContent = "High-priority alert";
           pumpFlow.classList.add("is-active");
           statusNote.textContent =
-            "Water exceeded 180 cm. The on-site buzzer sounds, high-priority Android alerts go out, and the drainage pump runs at full capacity.";
+            "Water exceeded 180 cm. High-priority FCM alerts reach Android phones immediately, the roadside buzzer sounds, and the drainage pump runs at full capacity.";
         }
 
         waterBar.dataset.state = state;
@@ -857,17 +996,6 @@
       });
 
       updateSimulator(40);
-
-      /* 4. Deployment Inquiry Form Handler */
-      const inquiryForm = document.getElementById("inquiry-form");
-      const formSuccess = document.getElementById("form-success");
-      if (inquiryForm && formSuccess) {
-        inquiryForm.addEventListener("submit", (event) => {
-          event.preventDefault();
-          formSuccess.classList.add("is-visible");
-          inquiryForm.reset();
-        });
-      }
     })();
   </script>
 </body>
