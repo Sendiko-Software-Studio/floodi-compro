@@ -583,108 +583,70 @@
           App screens
         </h2>
         <p class="section-intro">
-          Core Android views covering normal monitoring, rising-water caution alerts, high-priority danger warnings, and
-          station threshold references.
+          Real Android screenshots from Floodi covering the live dashboard, filtered water-level history across Normal,
+          Warning, and Danger states, and app information.
         </p>
 
         <div class="screens-grid">
-          <article class="screen-card">
-            <div class="screen-surface" aria-label="Live dashboard screen preview">
-              <div class="screen-head">
-                <span>Floodi</span>
-                <span class="screen-status is-safe">Aman</span>
-              </div>
-              <div class="screen-body">
-                <div>
-                  <div class="screen-label">Water depth</div>
-                  <div class="screen-depth">40 <span class="screen-depth-unit">cm</span></div>
-                </div>
-                <div class="screen-bar"><span class="is-safe"></span></div>
-                <ul class="screen-mini-rows">
-                  <li><span class="k">Pump</span><span class="v">Standby</span></li>
-                  <li><span class="k">Buzzer</span><span class="v">Standby</span></li>
-                  <li><span class="k">Sync</span><span class="v">Live</span></li>
-                </ul>
-              </div>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img src="dashboard.jpg"
+                alt="Floodi Android dashboard showing 52 cm Normal water status at Ds Bojongsoang, recent water history, and active Matrix_1 water pump"
+                width="1080" height="2436" loading="lazy" decoding="async" />
             </div>
-            <div class="screen-caption">
+            <figcaption class="screen-caption">
               <h3>Live dashboard</h3>
-              <p>Real-time centimeter reading, status indicator, and pump and buzzer overview.</p>
-            </div>
-          </article>
+              <p>Current centimeter reading, recent history cards, and active drainage pump status.</p>
+            </figcaption>
+          </figure>
 
-          <article class="screen-card">
-            <div class="screen-surface" aria-label="Caution alert state screen preview">
-              <div class="screen-head">
-                <span>Floodi</span>
-                <span class="screen-status is-caution">Waspada</span>
-              </div>
-              <div class="screen-body">
-                <div class="screen-alert is-caution">
-                  <span class="screen-alert-title">Caution alert via FCM</span>
-                  <span class="screen-alert-body">Depth reached 120 cm at RT 03 RW 10.</span>
-                </div>
-                <div class="screen-depth">120 <span class="screen-depth-unit">cm</span></div>
-                <div class="screen-bar"><span class="is-caution"></span></div>
-                <ul class="screen-mini-rows">
-                  <li><span class="k">Pump</span><span class="v">Draining</span></li>
-                  <li><span class="k">Buzzer</span><span class="v">Armed</span></li>
-                </ul>
-              </div>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img src="history-normal.jpg"
+                alt="Floodi water-level history filtered to Normal showing 35 cm, 38 cm, and 42 cm readings at Ds Bojongsoang"
+                width="1080" height="2436" loading="lazy" decoding="async" />
             </div>
-            <div class="screen-caption">
-              <h3>Caution alert state</h3>
-              <p>Triggered between 80 and 180 cm with FCM alert delivery and active pumping.</p>
-            </div>
-          </article>
+            <figcaption class="screen-caption">
+              <h3>History · Normal</h3>
+              <p>Timestamped safe-level logs with quick status filters along the top.</p>
+            </figcaption>
+          </figure>
 
-          <article class="screen-card">
-            <div class="screen-surface" aria-label="Danger warning state screen preview">
-              <div class="screen-head">
-                <span>Floodi</span>
-                <span class="screen-status is-danger">Bahaya</span>
-              </div>
-              <div class="screen-body">
-                <div class="screen-alert is-danger">
-                  <span class="screen-alert-title">High-priority warning</span>
-                  <span class="screen-alert-body">Water exceeded 180 cm. Take precaution.</span>
-                </div>
-                <div class="screen-depth">210 <span class="screen-depth-unit">cm</span></div>
-                <div class="screen-bar"><span class="is-danger"></span></div>
-                <ul class="screen-mini-rows">
-                  <li><span class="k">Pump</span><span class="v">Full output</span></li>
-                  <li><span class="k">Buzzer</span><span class="v">Alarm on</span></li>
-                </ul>
-              </div>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img src="history-warning.jpg"
+                alt="Floodi water-level history filtered to Warning showing Ketinggian Siaga readings of 65 cm, 78 cm, and 88 cm"
+                width="1080" height="2436" loading="lazy" decoding="async" />
             </div>
-            <div class="screen-caption">
-              <h3>Danger warning state</h3>
-              <p>High-contrast alert view above 180 cm mirroring the roadside alarm.</p>
-            </div>
-          </article>
+            <figcaption class="screen-caption">
+              <h3>History · Warning</h3>
+              <p>Filtered view of Ketinggian Siaga readings as channel water begins rising.</p>
+            </figcaption>
+          </figure>
 
-          <article class="screen-card">
-            <div class="screen-surface" aria-label="Station thresholds screen preview">
-              <div class="screen-head">
-                <span>Station info</span>
-                <span>Node 01</span>
-              </div>
-              <div class="screen-body">
-                <div class="screen-station-name">RT 03 RW 10, Bojongsoang</div>
-                <ul class="screen-mini-rows">
-                  <li><span class="k">Normal</span><span class="v">&lt; 80 cm</span></li>
-                  <li><span class="k">Caution</span><span class="v">80 to 180 cm</span></li>
-                  <li><span class="k">Danger</span><span class="v">&gt; 180 cm</span></li>
-                  <li><span class="k">Source</span><span class="v">Firebase RTDB</span></li>
-                  <li><span class="k">Alerts</span><span class="v">FCM push</span></li>
-                </ul>
-              </div>
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img src="history-danger.jpg"
+                alt="Floodi water-level history filtered to Danger showing Ketinggian Bahaya readings of 105 cm, 130 cm, and 122 cm"
+                width="1080" height="2436" loading="lazy" decoding="async" />
             </div>
-            <div class="screen-caption">
-              <h3>Station thresholds</h3>
-              <p>Reference scale and station metadata for quick field checks.</p>
+            <figcaption class="screen-caption">
+              <h3>History · Danger</h3>
+              <p>High-risk Ketinggian Bahaya entries logged during peak flood events.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="screen-card">
+            <div class="screen-frame">
+              <img src="about.jpg"
+                alt="Floodi Tentang Floodi screen with app description, WhatsApp contact, and Instagram handle"
+                width="1080" height="2436" loading="lazy" decoding="async" />
             </div>
-          </article>
+            <figcaption class="screen-caption">
+              <h3>About &amp; support</h3>
+              <p>App overview and direct WhatsApp and Instagram contact channels for residents.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
